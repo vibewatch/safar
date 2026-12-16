@@ -193,7 +193,7 @@ export const CLIMATE_DESCRIPTIONS: Record<ClimateType, string> = {
 
 /**
  * Python-style round-half-to-even to the nearest ₹10 (`round(x, -1)` in Python 3),
- * matching the static guide generator on safar-trip.pages.dev.
+ * matching the static guide generator on safar.genisisiq.com.
  */
 export function roundEven10(x: number): number {
   const scaled = x / 10;

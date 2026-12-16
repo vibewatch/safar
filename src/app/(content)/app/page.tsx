@@ -145,7 +145,7 @@ export default function AndroidAppPage() {
       <h2>Is the APK safe?</h2>
       <p>
         Yes. It’s a lightweight Trusted Web Activity wrapper (~1.5 MB) that opens{" "}
-        <code>safartripplanner.online</code> in full-screen Chrome with zero
+        <code>safar.genisisiq.com</code> in full-screen Chrome with zero
         extra device permissions (no contacts, location, storage or background
         access).
       </p>

@@ -1,6 +1,6 @@
 # Safar · Smart Trip Planner (Next.js 16 Static Export)
 
-Full-parity Next.js `16.4.6` (App Router, React 19, TypeScript) implementation of **Safar · Smart Trip Planner** (`https://safar-trip.pages.dev/`), built as a zero-database static application (`output: "export"`) ready for one-click **GitHub Pages** deployment.
+Full-parity Next.js `16.4.6` (App Router, React 19, TypeScript) implementation of **Safar · Smart Trip Planner** (`https://safar.genisisiq.com/`), built as a zero-database static application (`output: "export"`) ready for one-click **GitHub Pages** deployment.
 
 ## Features
 
@@ -33,7 +33,7 @@ npm run lint      # ESLint (Next.js core-web-vitals + TypeScript)
 npm run build     # Prefetches live fares into public/fares-cache.json & exports static site to ./out
 ```
 
-To build for a GitHub Pages project subpath (for example `/safar-trip`):
+The production build is published at the custom domain root. To build for a GitHub Pages project subpath instead:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/safar-trip NEXT_PUBLIC_SITE_URL=https://<owner>.github.io npm run build
@@ -41,5 +41,5 @@ NEXT_PUBLIC_BASE_PATH=/safar-trip NEXT_PUBLIC_SITE_URL=https://<owner>.github.io
 
 ## GitHub Pages Deployment
 
-`.github/workflows/deploy.yml` automatically configures `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` via `actions/configure-pages@v5`, snapshots fresh live flight fares, builds `./out`, and deploys to GitHub Pages on every push to `main`.
+`.github/workflows/deploy.yml` configures GitHub Pages, sets the `https://safar.genisisiq.com` build origin, snapshots fresh live flight fares, builds `./out`, and deploys the site on every push to `main`. The `public/CNAME` file keeps the custom domain attached to the deployed artifact.
 

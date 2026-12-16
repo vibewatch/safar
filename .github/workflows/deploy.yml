@@ -36,8 +36,8 @@ jobs:
 
       - name: Build static Next.js export (fetches live flight fares cache + builds 50+ routes)
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://safar.genisisiq.com
         run: npm run build
 
       - name: Upload artifact

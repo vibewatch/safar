@@ -1,5 +1,5 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://safartripplanner.online").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://safar.genisisiq.com").replace(/\/$/, "");
 export const FARE_API = process.env.NEXT_PUBLIC_FARE_API || "";
 
 export const TP_MARKER = "809430";
