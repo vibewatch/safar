@@ -77,10 +77,10 @@ const HERO_DAY_OPTIONS = [2, 3, 4, 5, 7, 10];
 
 function tileUrls(theme: "light" | "dark"): string[] {
   const set = theme === "light" ? "light_all" : "dark_all";
-  const query = CARTO_API_KEY ? `?api_key=${encodeURIComponent(CARTO_API_KEY)}` : "";
-  return ["a", "b", "c", "d"].map(
-    (s) => `https://${s}.basemaps.cartocdn.com/${set}/{z}/{x}/{y}@2x.png${query}`
-  );
+  const query = CARTO_API_KEY ? `?key=${encodeURIComponent(CARTO_API_KEY)}` : "";
+  return [
+    `https://basemaps.cartocdn.com/rastertiles/${set}/{z}/{x}/{y}@2x.png${query}`,
+  ];
 }
 
 function skySpec(theme: "light" | "dark"): maplibregl.SkySpecification {
