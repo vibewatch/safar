@@ -175,7 +175,13 @@
 @media (max-width: 560px) {
   .safar-content .wrap { padding: 18px 16px 44px; }
   .safar-content .top nav a:not(.cta) { display: none; }
+  .safar-content .top nav { gap: 7px; }
+  .safar-content .top .safar-preferences .currency-toggle { min-width: 42px; padding-inline: 6px; }
   .safar-content { font-size: 16px; }
   .safar-content .appband { margin: 10px 16px 0; flex-wrap: wrap; }
   .safar-content .appband .btn { width: 100%; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .safar-content .top nav a.cta { display: none; }
 }

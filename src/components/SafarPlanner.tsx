@@ -5,7 +5,7 @@ import Link from "next/link";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { CARTO_API_KEY, FARE_API, SITE_URL, withBasePath } from "@/lib/config";
-import { usePreferences } from "@/components/Preferences";
+import { PreferenceControls, usePreferences } from "@/components/Preferences";
 import {
   MONTH_NAMES_ZH,
   destinationDescription,
@@ -52,7 +52,6 @@ import {
   fromSlider,
   greatCircle,
   hav,
-  hrsLabel,
   itinerary,
   LiveFareData,
   LiveFareEntry,
@@ -116,8 +115,14 @@ function WhatsAppIcon() {
 
 export function SafarPlanner() {
   const { language, currency, t } = usePreferences();
-  const fmt = (value: number) => formatInrMoney(value, currency, language);
-  const fmtK = (value: number) => formatInrCompactMoney(value, currency, language);
+  const fmt = useCallback(
+    (value: number) => formatInrMoney(value, currency, language),
+    [currency, language]
+  );
+  const fmtK = useCallback(
+    (value: number) => formatInrCompactMoney(value, currency, language),
+    [currency, language]
+  );
   const defaultsRef = useRef<PlannerState>(createDefaults());
   const [baseDate, setBaseDate] = useState<Date>(() => new Date());
   const [state, setState] = useState<PlannerState>(() => createDefaults());
@@ -975,7 +980,7 @@ export function SafarPlanner() {
     flyRoute,
     animateArc,
     language,
-    currency,
+    fmtK,
   ]);
 
   // Resize map when mobile tab or sheet state changes
@@ -1188,7 +1193,7 @@ export function SafarPlanner() {
         : `${results.length} trips from ${currentOrigin.name} under ${fmt(budgetPP(state))}/person (${state.days} days in ${MONTHS[state.month - 1]}):\n\n${top}\n\nSee all & customise ⬇\n${currentShareUrl}`
       : language === "zh-CN" ? `在 *Safar* 规划符合预算的旅程：\n${appBaseUrl}` : `Plan a trip in your budget on *Safar*:\n${appBaseUrl}`;
     return waUrl(msg);
-  }, [results, currentOrigin, state, currentShareUrl, appBaseUrl, language, currency]);
+  }, [results, currentOrigin, state, currentShareUrl, appBaseUrl, language, fmt]);
 
   const bpp = budgetPP(state);
   const bumpTarget =
@@ -1224,26 +1229,27 @@ export function SafarPlanner() {
         </div>
       </a>
 
-      {/* Top-right Guides & Theme Controls */}
-      <Link
-        className="guides-btn glass"
-        href="/guides/"
-        title="Destination guides & itineraries"
-      >
-        <span className="ico">📖</span>
-        <span className="lbl">{t("Travel guides", "旅行攻略")}</span>
-      </Link>
-
-      <button
-        className="theme-btn glass"
-        id="themeBtn"
-        type="button"
-        onClick={toggleTheme}
-        title={theme === "light" ? "Switch to night mode" : "Switch to day mode"}
-        aria-label={theme === "light" ? "Switch to night mode" : "Switch to day mode"}
-      >
-        {theme === "light" ? "🌙" : "☀️"}
-      </button>
+      <div className="planner-top-actions">
+        <Link
+          className="guides-btn glass"
+          href="/guides/"
+          title="Destination guides & itineraries"
+        >
+          <span className="ico">📖</span>
+          <span className="lbl">{t("Travel guides", "旅行攻略")}</span>
+        </Link>
+        <PreferenceControls />
+        <button
+          className="theme-btn glass"
+          id="themeBtn"
+          type="button"
+          onClick={toggleTheme}
+          title={theme === "light" ? "Switch to night mode" : "Switch to day mode"}
+          aria-label={theme === "light" ? "Switch to night mode" : "Switch to day mode"}
+        >
+          {theme === "light" ? "🌙" : "☀️"}
+        </button>
+      </div>
 
       {/* Intro Hero */}
       {!heroHidden && (

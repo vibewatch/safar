@@ -27,60 +27,58 @@ body {
 }
 
 .safar-preferences {
-  position: fixed;
-  top: 18px;
-  right: 62px;
-  z-index: 100;
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 7px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 999px;
-  background: rgba(10, 14, 22, 0.82);
+  gap: 5px;
+  min-height: 42px;
+  padding: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  background: color-mix(in srgb, #0f172a 82%, transparent);
   color: #f8fafc;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
-.safar-preferences > span {
+.preference-divider {
   width: 1px;
-  height: 16px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 20px;
+  background: rgba(255, 255, 255, 0.16);
 }
 
-.safar-preferences select {
-  appearance: none;
+.preference-segment {
+  display: flex;
+  gap: 2px;
+}
+
+.safar-preferences button {
   border: 0;
-  outline: 0;
-  padding: 3px 5px;
+  border-radius: 10px;
+  min-height: 32px;
+  padding: 0 9px;
   background: transparent;
   color: inherit;
-  font: 700 12px/1.2 var(--font-jakarta), system-ui, sans-serif;
+  font: 800 11px/1 var(--font-jakarta), system-ui, sans-serif;
   cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.safar-preferences option {
-  background: #10141d;
-  color: #f8fafc;
+.safar-preferences button:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
-@media (max-width: 860px) {
-  .safar-preferences {
-    top: 10px;
-    right: 10px;
-  }
+.safar-preferences button.active {
+  background: linear-gradient(135deg, #ff7a1a, #ffb547);
+  color: #241000;
+  box-shadow: 0 5px 14px rgba(255, 122, 26, 0.28);
 }
 
-body:has(.safar-planner) .safar-preferences {
-  top: 66px;
-  right: 16px;
+.safar-preferences .currency-toggle {
+  min-width: 57px;
 }
 
-@media (max-width: 860px) {
-  body:has(.safar-planner) .safar-preferences {
-    top: 58px;
-    right: 10px;
-  }
+.safar-preferences button:focus-visible {
+  outline: 2px solid #ffb547;
+  outline-offset: 2px;
 }
 

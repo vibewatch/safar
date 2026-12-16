@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { withBasePath } from "@/lib/config";
-import { usePreferences } from "./Preferences";
+import { PreferenceControls, usePreferences } from "./Preferences";
 
 interface ContentShellProps {
   children: React.ReactNode;
@@ -33,6 +33,7 @@ export function ContentShell({
           <Link className="cta" href="/">
             {t("Plan my trip", "规划我的旅行")}
           </Link>
+          <PreferenceControls />
         </nav>
       </header>
 

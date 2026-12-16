@@ -17,6 +17,48 @@ interface Preferences {
 
 const PreferencesContext = createContext<Preferences | null>(null);
 
+export function PreferenceControls() {
+  const { language, currency, setLanguage, setCurrency, t } = usePreferences();
+
+  return (
+    <div
+      className="safar-preferences"
+      aria-label={t("Language and currency", "语言与货币")}
+    >
+      <div className="preference-segment" role="group" aria-label={t("Language", "语言")}>
+        <button
+          type="button"
+          className={language === "en" ? "active" : ""}
+          aria-pressed={language === "en"}
+          onClick={() => setLanguage("en")}
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          className={language === "zh-CN" ? "active" : ""}
+          aria-pressed={language === "zh-CN"}
+          onClick={() => setLanguage("zh-CN")}
+        >
+          CN
+        </button>
+      </div>
+      <span className="preference-divider" aria-hidden="true" />
+      <button
+        type="button"
+        className="currency-toggle"
+        onClick={() => setCurrency(currency === "USD" ? "CNY" : "USD")}
+        aria-label={t(
+          `Currency: ${currency}. Switch to ${currency === "USD" ? "CNY" : "USD"}`,
+          `货币：${currency}。切换至${currency === "USD" ? "人民币" : "美元"}`
+        )}
+      >
+        {currency === "USD" ? "$ USD" : "¥ CNY"}
+      </button>
+    </div>
+  );
+}
+
 export function PreferencesProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
   const [currency, setCurrencyState] = useState<Currency>("USD");
@@ -90,31 +132,6 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
   return (
     <PreferencesContext.Provider value={value}>
       {children}
-      <div className="safar-preferences" aria-label={value.t("Language and currency", "语言与货币")}>
-        <label>
-          <span className="sr-only">{value.t("Language", "语言")}</span>
-          <select
-            value={language}
-            onChange={(event) => setLanguageState(event.target.value as Language)}
-            aria-label={value.t("Language", "语言")}
-          >
-            <option value="en">EN</option>
-            <option value="zh-CN">中文</option>
-          </select>
-        </label>
-        <span aria-hidden="true" />
-        <label>
-          <span className="sr-only">{value.t("Currency", "货币")}</span>
-          <select
-            value={currency}
-            onChange={(event) => setCurrencyState(event.target.value as Currency)}
-            aria-label={value.t("Currency", "货币")}
-          >
-            <option value="USD">USD $</option>
-            <option value="CNY">CNY ¥</option>
-          </select>
-        </label>
-      </div>
     </PreferencesContext.Provider>
   );
 }
