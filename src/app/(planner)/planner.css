@@ -11,14 +11,14 @@
   --border-strong: rgba(255, 255, 255, 0.16);
   --text: #eef1f7;
   --muted: #8f99ab;
-  --accent: #ff7a1a;
-  --accent-2: #ffb547;
-  --accent-soft: rgba(255, 122, 26, 0.14);
+  --accent: #ff6b2c;
+  --accent-2: #ffc46b;
+  --accent-soft: rgba(255, 107, 44, 0.14);
   --green: #34d399;
   --amber: #fbbf24;
   --red: #f87171;
   --blue: #60a5fa;
-  --radius: 16px;
+  --radius: 20px;
   --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 
   position: fixed;
@@ -40,7 +40,7 @@
 .safar-planner .maplibregl-ctrl-attrib a { color: #ccc !important; }
 
 .safar-planner .glass {
-  background: var(--panel);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 96%, transparent), var(--panel));
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--border);
@@ -76,7 +76,7 @@
   border: 1px solid rgba(255,122,26,.3);
 }
 .safar-planner .hero h1 {
-  margin: 0; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800;
+  margin: 0; font-size: clamp(32px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.055em; font-weight: 800;
   text-shadow: 0 4px 30px rgba(0,0,0,.6);
 }
 .safar-planner .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }

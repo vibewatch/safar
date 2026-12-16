@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { SITE_URL, withBasePath } from "@/lib/config";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
+import { PreferencesProvider } from "@/components/Preferences";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -44,7 +45,8 @@ export const metadata: Metadata = {
       "Set your budget, days and starting city. Safar shows every trip in India & abroad that fits, with live flight prices and a day-by-day plan.",
     url: `${SITE_URL}${withBasePath("/")}`,
     images: [`${SITE_URL}${withBasePath("/icons/icon-512.png")}`],
-    locale: "en_IN",
+    locale: "en",
+    alternateLocale: ["zh_CN"],
   },
   twitter: {
     card: "summary",
@@ -76,14 +78,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={plusJakartaSans.variable} suppressHydrationWarning>
+    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body>
-        {children}
-        <ServiceWorkerRegistrar />
+        <PreferencesProvider>
+          {children}
+          <ServiceWorkerRegistrar />
+        </PreferencesProvider>
         <Script
           id="travelpayouts-emrld"
           strategy="afterInteractive"

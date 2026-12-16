@@ -12,7 +12,7 @@ const WEB_APP_LD = {
   offers: {
     "@type": "Offer",
     price: "0",
-    priceCurrency: "INR",
+    priceCurrency: "USD",
   },
   description:
     "Budget-first trip planner for Indian travellers: 40+ destinations in India and abroad with real flight prices, transport comparisons, full cost breakdown and day-by-day itineraries.",

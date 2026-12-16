@@ -17,6 +17,19 @@ import {
   WeatherFilter,
 } from "./data";
 import { TP_MARKER, TP_TRS } from "./config";
+import {
+  Currency,
+  Language,
+  MONTH_NAMES_ZH,
+  destinationItems,
+  destinationName,
+  durationLabel,
+  formatMoney,
+  formatCompactMoney,
+  localized,
+  originName,
+  transportName,
+} from "./i18n";
 
 export interface PlannerState {
   from: string;
@@ -127,15 +140,20 @@ export interface ItineraryDay {
 export const BUDGET_MIN = 2000;
 export const BUDGET_MAX = 1000000;
 
-export function fmt(n: number): string {
-  return "₹" + Math.round(n).toLocaleString("en-IN");
+export function fmt(
+  n: number,
+  currency: Currency = "USD",
+  language: Language = "en"
+): string {
+  return formatMoney(n, currency, language);
 }
 
-export function fmtK(raw: number): string {
-  const n = Math.round(raw / 100) * 100;
-  if (n >= 100000) return "₹" + (n / 100000).toFixed(n % 100000 ? 1 : 0) + "L";
-  if (n >= 1000) return "₹" + (n / 1000).toFixed(n % 1000 ? 1 : 0) + "k";
-  return "₹" + n;
+export function fmtK(
+  raw: number,
+  currency: Currency = "USD",
+  language: Language = "en"
+): string {
+  return formatCompactMoney(raw, currency, language);
 }
 
 export function hrsLabel(h: number): string {
@@ -645,25 +663,29 @@ export function computeResults(
 
 export function itinerary(
   r: EvaluatedTrip,
-  S: Pick<PlannerState, "from" | "days">
+  S: Pick<PlannerState, "from" | "days">,
+  language: Language = "en"
 ): ItineraryDay[] {
   const d = r.d;
   const o = ORIGINS.find((x) => x.id === S.from) || ORIGINS[0];
   const days = S.days;
-  const hl = d.hl.slice();
+  const hl = destinationItems(d.id, d.hl, "highlights", language);
+  const eats = destinationItems(d.id, d.eat, "food", language);
   const out: ItineraryDay[] = [];
   const m = r.mode;
   const go = m
-    ? `${m.icon} ${o.name} → ${d.name} by ${m.name} (~${hrsLabel(m.hrs)})`
-    : `Travel to ${d.name}`;
-  const back = m ? `${m.icon} Return to ${o.name}` : "Return home";
+    ? `${m.icon} ${originName(o.id, o.name, language)} → ${destinationName(d.id, d.name, language)} ${localized(language, "by", "乘坐")} ${transportName(m.mode, m.name, language)} (~${durationLabel(m.hrs, language)})`
+    : localized(language, `Travel to ${d.name}`, `前往${destinationName(d.id, d.name, language)}`);
+  const back = m
+    ? `${m.icon} ${localized(language, `Return to ${o.name}`, `返回${o.name}`)}`
+    : localized(language, "Return home", "返回住处");
   let usedNear = false;
 
   if (days === 1) {
     return [
       {
         day: 1,
-        title: "Quick getaway",
+        title: localized(language, "Quick getaway", "短途好去处"),
         items: [go, hl.shift(), hl.shift(), back].filter((x): x is string => Boolean(x)),
       },
     ];
@@ -671,28 +693,28 @@ export function itinerary(
 
   for (let i = 1; i <= days; i++) {
     const items: string[] = [];
-    let title = "Explore";
+    let title = localized(language, "Explore", "探索");
     if (i === 1) {
-      title = "Arrive & settle in";
-      if (m && m.hrs > 10) items.push("🌙 Leave the evening before: overnight journey");
-      items.push(go, "Check in & freshen up");
+      title = localized(language, "Arrive & settle in", "抵达并入住");
+      if (m && m.hrs > 10) items.push(localized(language, "🌙 Leave the evening before: overnight journey", "🌙 前一晚出发：过夜行程"));
+      items.push(go, localized(language, "Check in & freshen up", "办理入住并稍作休息"));
       if (hl.length) items.push(hl.shift()!);
-      items.push(`🍽️ Dinner: try ${d.eat[0]}`);
+      items.push(language === "zh-CN" ? `🍽️ 晚餐：品尝 ${eats[0]}` : `🍽️ Dinner: try ${eats[0]}`);
     } else if (i === days) {
-      title = "Last morning & head home";
+      title = localized(language, "Last morning & head home", "最后一早与返程");
       if (hl.length) items.push(hl.shift()!);
-      items.push("🛍️ Souvenir shopping & checkout", back);
+      items.push(localized(language, "🛍️ Souvenir shopping & checkout", "🛍️ 购买纪念品并退房"), back);
     } else {
       for (let k = 0; k < 2 && hl.length; k++) items.push(hl.shift()!);
-      if (items.length && d.eat[i - 1]) items.push(`🍽️ Must eat: ${d.eat[i - 1]}`);
+      if (items.length && eats[i - 1]) items.push(language === "zh-CN" ? `🍽️ 必尝：${eats[i - 1]}` : `🍽️ Must eat: ${eats[i - 1]}`);
       if (!items.length && !usedNear) {
-        title = "Day trip";
-        items.push(`🚙 Day trip: ${d.near}`);
+        title = localized(language, "Day trip", "一日游");
+        items.push(`🚙 ${language === "zh-CN" ? "一日游：附近自然景区或热门小镇" : `Day trip: ${d.near}`}`);
         usedNear = true;
       } else if (!items.length) {
-        title = "Slow day";
+        title = localized(language, "Slow day", "慢享一天");
         items.push(
-          "😌 Free day: sleep in, cafés, local markets, or redo your favourite spot"
+          localized(language, "😌 Free day: sleep in, cafés, local markets, or redo your favourite spot", "😌 自由日：睡个懒觉、逛咖啡馆与市集，或重访最爱景点")
         );
       }
     }
@@ -800,18 +822,20 @@ export function waUrl(text: string): string {
 export function planText(
   r: EvaluatedTrip,
   S: Pick<PlannerState, "from" | "days" | "month" | "travelers">,
-  shareHref: string
+  shareHref: string,
+  currency: Currency = "USD",
+  language: Language = "en"
 ): string {
   const o = ORIGINS.find((x) => x.id === S.from) || ORIGINS[0];
   const lines = [
-    `✈ *${r.d.name} trip plan* (${S.days} days, ${MONTHS[S.month - 1]})`,
-    `From ${o.name} · ${S.travelers} ${S.travelers === 1 ? "traveller" : "travellers"}`,
-    `✅ ${fmt(r.cost.total)} per person (${fmt(r.cost.total * S.travelers)} total)`,
-    r.mode ? `${r.mode.name}, ~${hrsLabel(r.mode.hrs)} each way` : "",
+    `✈ *${destinationName(r.d.id, r.d.name, language)} ${language === "zh-CN" ? "旅行计划" : "trip plan"}* (${S.days} ${language === "zh-CN" ? "天" : "days"}, ${language === "zh-CN" ? MONTH_NAMES_ZH[S.month - 1] : MONTHS[S.month - 1]})`,
+    `${language === "zh-CN" ? "从" : "From"} ${originName(o.id, o.name, language)} · ${S.travelers} ${language === "zh-CN" ? "位旅行者" : S.travelers === 1 ? "traveller" : "travellers"}`,
+    `✅ ${fmt(r.cost.total, currency, language)} ${language === "zh-CN" ? "每人" : "per person"} (${fmt(r.cost.total * S.travelers, currency, language)} ${language === "zh-CN" ? "总计" : "total"})`,
+    r.mode ? `${transportName(r.mode.mode, r.mode.name, language)}, ~${durationLabel(r.mode.hrs, language)} ${language === "zh-CN" ? "单程" : "each way"}` : "",
     "",
-    ...itinerary(r, S).map(
+    ...itinerary(r, S, language).map(
       (day) =>
-        `*Day ${day.day}:* ${day.items
+        `*${language === "zh-CN" ? "第" : "Day"} ${day.day}${language === "zh-CN" ? "天" : ""}:* ${day.items
           .filter((x) => !/^(Check in|🍽️|🛍️|🌙)/.test(x))
           .map((x) =>
             x.replace(/^\S+\s(?=\S)/u, (m) =>

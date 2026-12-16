@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePreferences } from "./Preferences";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -8,6 +9,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function InstallPwaButton() {
+  const { t } = usePreferences();
   const deferredRef = useRef<BeforeInstallPromptEvent | null>(null);
   const [available, setAvailable] = useState(false);
 
@@ -52,7 +54,7 @@ export function InstallPwaButton() {
         setAvailable(false);
       }}
     >
-      Install from browser
+      {t("Install from browser", "从浏览器安装")}
     </button>
   );
 }

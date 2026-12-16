@@ -83,94 +83,64 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
 export interface BudgetGuideDef {
   slug: string;
   limit: number;
-  limitLabel: string;
   originId: "delhi" | "mumbai" | "bengaluru";
   originName: string;
-  hubLabel: string;
-  shortLabel: string;
 }
 
 export const BUDGET_GUIDES: BudgetGuideDef[] = [
   {
     slug: "trips-under-10000-from-delhi",
     limit: 10000,
-    limitLabel: "₹10,000",
     originId: "delhi",
     originName: "Delhi",
-    hubLabel: "Trips under ₹10,000 from Delhi",
-    shortLabel: "Under ₹10,000 from Delhi",
   },
   {
     slug: "trips-under-15000-from-delhi",
     limit: 15000,
-    limitLabel: "₹15,000",
     originId: "delhi",
     originName: "Delhi",
-    hubLabel: "Trips under ₹15,000 from Delhi",
-    shortLabel: "Under ₹15,000 from Delhi",
   },
   {
     slug: "trips-under-25000-from-delhi",
     limit: 25000,
-    limitLabel: "₹25,000",
     originId: "delhi",
     originName: "Delhi",
-    hubLabel: "Trips under ₹25,000 from Delhi",
-    shortLabel: "Under ₹25,000 from Delhi",
   },
   {
     slug: "trips-under-10000-from-mumbai",
     limit: 10000,
-    limitLabel: "₹10,000",
     originId: "mumbai",
     originName: "Mumbai",
-    hubLabel: "Trips under ₹10,000 from Mumbai",
-    shortLabel: "Under ₹10,000 from Mumbai",
   },
   {
     slug: "trips-under-15000-from-mumbai",
     limit: 15000,
-    limitLabel: "₹15,000",
     originId: "mumbai",
     originName: "Mumbai",
-    hubLabel: "Trips under ₹15,000 from Mumbai",
-    shortLabel: "Under ₹15,000 from Mumbai",
   },
   {
     slug: "trips-under-25000-from-mumbai",
     limit: 25000,
-    limitLabel: "₹25,000",
     originId: "mumbai",
     originName: "Mumbai",
-    hubLabel: "Trips under ₹25,000 from Mumbai",
-    shortLabel: "Under ₹25,000 from Mumbai",
   },
   {
     slug: "trips-under-10000-from-bengaluru",
     limit: 10000,
-    limitLabel: "₹10,000",
     originId: "bengaluru",
     originName: "Bengaluru",
-    hubLabel: "Trips under ₹10,000 from Bengaluru",
-    shortLabel: "Under ₹10,000 from Bengaluru",
   },
   {
     slug: "trips-under-15000-from-bengaluru",
     limit: 15000,
-    limitLabel: "₹15,000",
     originId: "bengaluru",
     originName: "Bengaluru",
-    hubLabel: "Trips under ₹15,000 from Bengaluru",
-    shortLabel: "Under ₹15,000 from Bengaluru",
   },
   {
     slug: "trips-under-25000-from-bengaluru",
     limit: 25000,
-    limitLabel: "₹25,000",
     originId: "bengaluru",
     originName: "Bengaluru",
-    hubLabel: "Trips under ₹25,000 from Bengaluru",
-    shortLabel: "Under ₹25,000 from Bengaluru",
   },
 ];
 
@@ -192,7 +162,7 @@ export const CLIMATE_DESCRIPTIONS: Record<ClimateType, string> = {
 };
 
 /**
- * Python-style round-half-to-even to the nearest ₹10 (`round(x, -1)` in Python 3),
+ * Python-style round-half-to-even to the nearest INR 10 (`round(x, -1)` in Python 3),
  * matching the static guide generator on safar.genisisiq.com.
  */
 export function roundEven10(x: number): number {
@@ -572,8 +542,8 @@ export function buildBudgetGuideData(slug: string): BudgetGuideData | null {
     .filter((b) => b.slug !== def.slug)
     .sort((a, b) => a.limit - b.limit);
 
-  const title = `Best Trips Under ${def.limitLabel} from ${def.originName} (2026): ${items.length} Budget Getaways`;
-  const description = `${items.length} trips you can do from ${def.originName} for under ${def.limitLabel} per person (4 days, 2 people sharing): total cost, travel time and best time to visit.`;
+  const title = `Best Trips Under ${fmt(def.limit)} from ${def.originName} (2026): ${items.length} Budget Getaways`;
+  const description = `${items.length} trips you can do from ${def.originName} for under ${fmt(def.limit)} per person (4 days, 2 people sharing): total cost, travel time and best time to visit.`;
 
   return {
     kind: "budget",

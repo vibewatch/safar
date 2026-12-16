@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { withBasePath } from "@/lib/config";
+import { LocalizedText } from "@/components/Money";
 
 export const metadata: Metadata = {
   title: "Downloading Safar for Android…",
@@ -34,11 +35,13 @@ export default function GetAppRedirectPage() {
       <main style={{ maxWidth: 420 }}>
         <div style={{ fontSize: 40 }}>📲</div>
         <h1 style={{ fontSize: 22, margin: "8px 0" }}>
-          Starting your Safar download…
+          <LocalizedText en="Starting your Safar download…" zh="正在开始下载 Safar…" />
         </h1>
         <p style={{ color: "#9aa4b2", lineHeight: 1.5 }}>
-          If the download didn’t start automatically, tap the button below. Once
-          downloaded, open <b>safar-trip-planner.apk</b> to install.
+          <LocalizedText
+            en={<>If the download didn’t start automatically, tap the button below. Once downloaded, open <b>safar-trip-planner.apk</b> to install.</>}
+            zh={<>如果下载未自动开始，请点击下方按钮。下载后打开 <b>safar-trip-planner.apk</b> 进行安装。</>}
+          />
         </p>
         <a
           href={apkHref}
@@ -54,11 +57,11 @@ export default function GetAppRedirectPage() {
             textDecoration: "none",
           }}
         >
-          ⬇️ Download APK (1.5 MB)
+          ⬇️ <LocalizedText en="Download APK (1.5 MB)" zh="下载 APK（1.5 MB）" />
         </a>
         <p style={{ marginTop: 18 }}>
           <Link href="/app/" style={{ color: "#ffb547" }}>
-            Install instructions &amp; iPhone option →
+            <LocalizedText en="Install instructions & iPhone option →" zh="安装说明与 iPhone 方案 →" />
           </Link>
         </p>
       </main>
