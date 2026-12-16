@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { FARE_API, SITE_URL, withBasePath } from "@/lib/config";
+import { CARTO_API_KEY, FARE_API, SITE_URL, withBasePath } from "@/lib/config";
 import {
   DESTINATIONS,
   GroupType,
@@ -71,8 +71,9 @@ const HERO_DAY_OPTIONS = [2, 3, 4, 5, 7, 10];
 
 function tileUrls(theme: "light" | "dark"): string[] {
   const set = theme === "light" ? "light_all" : "dark_all";
+  const query = CARTO_API_KEY ? `?api_key=${encodeURIComponent(CARTO_API_KEY)}` : "";
   return ["a", "b", "c", "d"].map(
-    (s) => `https://${s}.basemaps.cartocdn.com/${set}/{z}/{x}/{y}@2x.png`
+    (s) => `https://${s}.basemaps.cartocdn.com/${set}/{z}/{x}/{y}@2x.png${query}`
   );
 }
 

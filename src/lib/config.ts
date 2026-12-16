@@ -1,6 +1,7 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://safar.genisisiq.com").replace(/\/$/, "");
 export const FARE_API = process.env.NEXT_PUBLIC_FARE_API || "";
+export const CARTO_API_KEY = process.env.NEXT_PUBLIC_CARTO_API_KEY || "";
 
 export const TP_MARKER = "809430";
 export const TP_TRS = "604552";

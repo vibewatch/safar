@@ -39,6 +39,8 @@ The production build is published at the custom domain root. To build for a GitH
 NEXT_PUBLIC_BASE_PATH=/safar-trip NEXT_PUBLIC_SITE_URL=https://<owner>.github.io npm run build
 ```
 
+Set `NEXT_PUBLIC_CARTO_API_KEY` in the build environment to authenticate CARTO basemap requests. GitHub Pages reads this value from the repository Actions secret with the same name.
+
 ## GitHub Pages Deployment
 
 `.github/workflows/deploy.yml` configures GitHub Pages, sets the `https://safar.genisisiq.com` build origin, snapshots fresh live flight fares, builds `./out`, and deploys the site on every push to `main`. The `public/CNAME` file keeps the custom domain attached to the deployed artifact.
