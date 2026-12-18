@@ -1,4 +1,7 @@
 name: Deploy Next.js site to GitHub Pages
+env:
+  GOOGLE_TAG_MANAGER_ID: ${{ vars.GOOGLE_TAG_MANAGER_ID }}
+
 
 on:
   push:
@@ -41,6 +44,8 @@ jobs:
           NEXT_PUBLIC_CARTO_API_KEY: ${{ secrets.NEXT_PUBLIC_CARTO_API_KEY }}
         run: npm run build
 
+      - name: Inject Google Tag Manager
+        run: node scripts/inject-github-pages-gtm.mjs ./out
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
